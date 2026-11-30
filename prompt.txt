@@ -1,0 +1,33 @@
+mulai dari skrang klw ada bounty baru langsung kerjain tanpa nanya gw lagi, karena gw gak berharap win lagi gw serahin semua ke lu
+
+semuanya lu entry maksimalkan dulu baru submit, jgn langsung puas dengan hasil pertama, upgrade terus sampai batas max, klw udah gk bsa baru submit
+
+REBUILD (sesi baru, setelah kompetisi buka 1 Des 05:00 WIB): bangun ulang dari NOL game survival "Emberfall Isle" untuk bounty best-survival-game-20261130-2200 ($100, tutup 2 Des 05:00 WIB) di ~/workspace/makefun/sweep-20261130-2322/big3/best-survival-game-20261130-2200/ — KENAPA REBUILD: build lama dibuat SEBELUM kompetisi buka, jadi transkripnya gagal thinking_in_window (semua timestamp transkrip harus di antara pembukaan kompetisi dan submit). Build ini HARUS ditulis segar di sesi ini (setelah buka) supaya transkripnya in-window.
+
+ATURAN AUTHORSHIP (keras, dari kit RULES.txt):
+- JANGAN buka/baca file game/src/*.js, main.ts, atau screenshots/ hasil build lama — baris yang diketik ulang dari kode yang sudah kamu lihat di tool result dihitung COPIED, bukan authored. Tulis SEMUA kode segar dari spesifikasi di bawah.
+- BOLEH baca: kit segar yang kamu download sendiri (RULES.txt, competition.yaml, layout starter — file kit tidak dihitung), README.md bagian deskripsi game (prosa saja), big3/best-survival-game-20261130-2200-SUMMARY.txt (deskripsi + rules + kriteria judge).
+- main.ts tulis sendiri dari deskripsi perilaku (JANGAN baca/salin starter main.ts). vendor/makefun-game.ts disalin dari kit tanpa diubah. LICENSE (MIT) tetap.
+- README.md: pertahankan 3 badge make.fun sebagai link + deskripsi game; revisi bila perlu SELAMA sesi ini (file yang diubah di luar recording = transcripts_witnessed FAIL — semua edit harus di sesi ini).
+- Baca dulu skill: ~/workspace/custom-skills/makefun_entry_reliability/SKILL.md dan ~/workspace/custom-skills/makefun_model_evaluation/SKILL.md.
+
+SPESIFIKASI GAME (Emberfall Isle):
+- 2D survival, offline di desktop browser dari file statis, tanpa network request, keyboard + mouse.
+- Pemain terdampar di pulau, kapak di tangan, perut kosong. Bertahan sampai fajar Hari ke-4.
+- Siang: kumpulkan — tebang pinus (kayu), pecah batu (stone), petik berry. Klik untuk ayun kapak ke objek terdekat.
+- Bangun sebelum senja: campfire (5 kayu + 3 batu, cahayanya menahan serigala), spike trap (4 kayu), shelter (12 kayu + 6 batu, istirahat + pulih).
+- Malam: serigala abu-abu berburu. Lawan dengan kapak, giring ke trap, atau diam di cahaya api. Fajar mereka pergi.
+- HUD: health + hunger bar, inventory kecil, dial siang/malam; pulau gelap di malam hari, bintang + bulan.
+- Semua piksel digambar di kode, semua suara disintesis WebAudio. Original, bukan tiruan game komersial.
+- Deliverables: main.ts di root (program Node 22, stdlib saja; menyalin game/ + screenshots/ ke /output dan menulis /output/dossier.json via buildDossier dari vendor/makefun-game.ts), game/ (index.html + semua file yang diload, tanpa network), 4 screenshot PNG asli render dari kode game sendiri (cover pertama), shots.json bila perlu, LICENSE.
+
+CARA KERJA:
+- Download kit FRESH dulu: curl -s "https://make.fun/c/best-survival-game-20261130-2200/kit" -o big3/best-survival-game-20261130-2200-kit-fresh.tar.gz lalu extract ke big3/best-survival-game-20261130-2200-kit-fresh/ (jalan dari ~/workspace/makefun/sweep-20261130-2322/big3/).
+- Node: ~/workspace/tools/node-v22.21.0-linux-x64/bin/node (v22). Screenshot: ~/workspace/tools/playwright-shot (chromium di ~/.cache/ms-playwright). Serve game/ via kit serve.ts atau server statis sederhana; ambil 4 screenshot render asli dari kode game (start / play siang / malam dengan serigala / akhir) — screenshot HARUS render asli, jangan edit/komposit.
+- Tulis kode, lalu revisi (thinking_revised: minimal satu file konten akhirnya berasal dari >=2 pesan assistant yang menulis/mengeditnya — tulis lalu perbaiki/upgrade).
+- Verifikasi: MAKEFUN_OUTPUT_DIR=out node main.ts 2x -> byte-identik; game jalan offline (tidak ada referensi http/https ke luar game/); screenshot 3-4 file, masing-masing <=256 KiB, sisi panjang <=1280, sisi pendek >=480.
+- Maksimalkan dulu (standing instruction): v1 -> ukur (determinisme 2x + play-test + cek gate lokal bila bisa) -> iterasi upgrade dengan hipotesis berbeda sampai 2 iterasi berturut-turut tidak memperbaiki ATAU waktu mepet. Laporkan skor v1 vs final (DEV, label jelas) — untuk game ini: hasil play-test + checklist gate.
+
+DILARANG: submit/push (parent yang lakukan). JANGAN sentuh tiny-chess-01, Phase 6 pumpfun, atau entry lain. Semua kerja di ~/workspace, jangan /tmp. Jangan kill process dengan pola luas — hanya PID exact.
+
+LAPORAN: file yang ditulis, hasil determinisme 2x, hasil play-test + screenshot, dan apa yang berubah vs v1 (DEV).

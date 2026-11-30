@@ -1,0 +1,27 @@
+/* Emberfall Isle — page chrome only; the whole game is drawn on canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0c1420; }
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #e8e4d8;
+}
+.stage { text-align: center; }
+#game {
+  display: block;
+  width: min(1280px, 96vw);
+  height: auto;
+  border: 3px solid #2a3a4a;
+  border-radius: 10px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+  background: #1d6f8f;
+  cursor: crosshair;
+}
+.hint {
+  margin: 10px 0 0;
+  font: 13px/1.5 system-ui, sans-serif;
+  color: #9aa8b8;
+}
